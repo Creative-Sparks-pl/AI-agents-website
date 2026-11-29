@@ -2,6 +2,16 @@
 
 Changes to this website. The skill's own changelog lives on the site's changelog pages.
 
+## 1.10.1 — 2026-11-30
+
+### Changed
+- The free pages' FAQ "How long can I use the skill?" / „Jak długo mogę używać skilla?" (both free skills, PL + EN): for 14 days from sign-up the personal link installs the skill, a copy installed in that time keeps working, after that the link no longer gives the skill, and anyone who loses their copy writes to the author. The 60 days of new versions are gone.
+- The free-skill guide's two groups, "Free if you install it within 14 days" and "Updates", are one group, "14 days to install" / „14 dni na instalację": the link works for 14 days and then stops, an installed skill keeps working, the time to install can be extended (for example for answering a short survey), and anyone who loses their copy writes to the author. The 60 days of updates and the auto-update note are gone.
+- The terms (PL + EN), in force from 2026-11-30: the "Free skills" / „Darmowe skille" section is one paragraph, "The free skills are offered free of charge. The conditions of access (for example, how long the download link works) are described on each skill's page. I may change them at any time or stop offering a free skill." / „Darmowe skille udostępniam bezpłatnie. Warunki dostępu (na przykład jak długo działa link do pobrania) opisuję na stronie każdego skilla. Mogę je zmienić w każdej chwili albo zakończyć udostępnianie darmowego skilla." The changes section says changes do not apply to completed orders "except the conditions of the free skills" / „z wyjątkiem warunków darmowych skilli", and the line for free sign-ups from before 2026-11-26 is gone.
+- The terms and both privacy policies, dated 2026-11-30: a free skill's install records show whether and when it was installed and how long access to download and install it lasts, instead of deciding whether the link still gives the skill.
+- The Website Planning example plans (PL + EN) match the FAQ: an "Access" / „Dostęp" line replaces "Updates", and the FAQ brief says the 14 days are how long the personal link works.
+- `docs/checkout/cart-copy.md`: the free carts' access is lifetime (no end date), as Easytools showed on 2026-11-29.
+
 ## 1.10.0 — 2026-11-26
 
 ### Added
