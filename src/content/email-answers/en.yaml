@@ -28,3 +28,30 @@ answers:
     text: |-
       That was my last email about the skill.
       You can close this tab now.
+  # "Yes, I'm already using it" in the earlier owners' opt-in (opt-in) and its resend (opt-in-2), both free skills.
+  - mail: opt-in
+    odp: uzywam
+    heading: Thanks for your answer.
+    text: |-
+      If you're already using the skill, you probably have the old version. You can install the new one from the link in the email you came from.
+      You can close this tab now.
+  - mail: opt-in-2
+    odp: uzywam
+    heading: Thanks for your answer.
+    text: |-
+      If you're already using the skill, you probably have the old version. You can install the new one from the link in the email you came from.
+      You can close this tab now.
+  # "Yes, I'm already using it" in the day-12 email, rewritten 2026-11-29 (both free skills); the link still works then.
+  - mail: n3
+    odp: uzywam
+    heading: Thanks for your answer.
+    text: |-
+      I can't see your install yet. Install the skill again from the link in the email you came from.
+      You can close this tab now.
+  # "Yes, I'm already using it" in the day-14 end notice (both free skills); the install date has passed.
+  - mail: n4
+    odp: uzywam
+    heading: Thanks for your answer.
+    text: |-
+      I can't see your install, and the deadline has passed. Reply to my email and we'll figure something out.
+      You can close this tab now.

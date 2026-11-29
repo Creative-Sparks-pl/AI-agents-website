@@ -28,3 +28,30 @@ answers:
     text: |-
       To był mój ostatni mail o skillu.
       Możesz zamknąć tę kartę.
+  # "Tak, już z niego korzystam" in the earlier owners' opt-in (opt-in) and its resend (opt-in-2), both free skills.
+  - mail: opt-in
+    odp: uzywam
+    heading: Dzięki za odpowiedź.
+    text: |-
+      Jeśli już korzystasz ze skilla, masz pewnie starą wersję. Nową zainstalujesz z linku w tym samym mailu.
+      Możesz zamknąć tę kartę.
+  - mail: opt-in-2
+    odp: uzywam
+    heading: Dzięki za odpowiedź.
+    text: |-
+      Jeśli już korzystasz ze skilla, masz pewnie starą wersję. Nową zainstalujesz z linku w tym samym mailu.
+      Możesz zamknąć tę kartę.
+  # "Tak, już z niego korzystam" in the day-12 email, rewritten 2026-11-29 (both free skills); the link still works then.
+  - mail: n3
+    odp: uzywam
+    heading: Dzięki za odpowiedź.
+    text: |-
+      Nie widzę jeszcze Twojej instalacji. Zainstaluj skill jeszcze raz z linku w tym samym mailu.
+      Możesz zamknąć tę kartę.
+  # "Tak, już z niego korzystam" in the day-14 end notice (both free skills); the install date has passed.
+  - mail: n4
+    odp: uzywam
+    heading: Dzięki za odpowiedź.
+    text: |-
+      Nie widzę Twojej instalacji, a termin już minął. Odpowiedz na mojego maila, a coś wymyślimy.
+      Możesz zamknąć tę kartę.

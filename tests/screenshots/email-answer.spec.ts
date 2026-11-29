@@ -13,19 +13,29 @@ type Locale = 'pl' | 'en';
 const LOCALES: Locale[] = ['pl', 'en'];
 const SITE = 'https://agents.creativesparks.pl';
 
-// The answer links exactly as the day-12 onboarding email ("Where you stand", n3) carries them,
-// in Polish and English. The email drafts live in the marketing repo (MKT-UX-Design-Skill); when
-// a link there changes, change it here too.
+// The answer links exactly as the emails carry them, in Polish and English: the day-12 onboarding
+// email's three answers (n3, the version live before the 2026-11-29 rewrite), and the "already using
+// it" answer of the earlier owners' opt-in (opt-in), its resend (opt-in-2), the rewritten day-12
+// email (n3) and the day-14 end notice (n4). The email drafts live in the marketing repo
+// (MKT-UX-Design-Skill); when a link there changes, change it here too.
 const EMAIL_LINKS: Record<Locale, string[]> = {
   pl: [
     'https://agents.creativesparks.pl/answer/?mail=n3&odp=sprobuje',
     'https://agents.creativesparks.pl/answer/?mail=n3&odp=pozniej',
     'https://agents.creativesparks.pl/answer/?mail=n3&odp=nie-dla-mnie',
+    'https://agents.creativesparks.pl/answer/?mail=opt-in&odp=uzywam',
+    'https://agents.creativesparks.pl/answer/?mail=opt-in-2&odp=uzywam',
+    'https://agents.creativesparks.pl/answer/?mail=n3&odp=uzywam',
+    'https://agents.creativesparks.pl/answer/?mail=n4&odp=uzywam',
   ],
   en: [
     'https://agents.creativesparks.pl/en/answer/?mail=n3&odp=sprobuje',
     'https://agents.creativesparks.pl/en/answer/?mail=n3&odp=pozniej',
     'https://agents.creativesparks.pl/en/answer/?mail=n3&odp=nie-dla-mnie',
+    'https://agents.creativesparks.pl/en/answer/?mail=opt-in&odp=uzywam',
+    'https://agents.creativesparks.pl/en/answer/?mail=opt-in-2&odp=uzywam',
+    'https://agents.creativesparks.pl/en/answer/?mail=n3&odp=uzywam',
+    'https://agents.creativesparks.pl/en/answer/?mail=n4&odp=uzywam',
   ],
 };
 
