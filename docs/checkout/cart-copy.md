@@ -115,7 +115,7 @@ The site does not send people to these carts: its sign-up form grants the skill 
 
 ### PL — `Skill do planowania stron`
 
-Checkout: `https://cart.creativesparks.pl/checkout/website-planning-skill-pl` · access 60 days
+Checkout: `https://cart.creativesparks.pl/checkout/website-planning-skill-pl` · access lifetime (no end date in Easytools, checked 2026-11-29)
 
 Description:
 
@@ -134,7 +134,7 @@ Marketing checkbox:
 
 ### EN — `Website Planning Skill`
 
-Checkout: `https://cart.creativesparks.pl/checkout/website-planning-skill-en` · access 60 days
+Checkout: `https://cart.creativesparks.pl/checkout/website-planning-skill-en` · access lifetime (no end date in Easytools, checked 2026-11-29)
 
 Description:
 
@@ -155,7 +155,7 @@ Marketing checkbox:
 
 ### PL — `Skill do audytu UX strony głównej`
 
-Checkout: `https://cart.creativesparks.pl/checkout/ux-audit-skill-pl` · access 60 days
+Checkout: `https://cart.creativesparks.pl/checkout/ux-audit-skill-pl` · access lifetime (no end date in Easytools, checked 2026-11-29)
 
 Description:
 
@@ -172,7 +172,7 @@ Marketing checkbox: none.
 
 ### EN — `Homepage UX Audit Skill`
 
-Checkout: `https://cart.creativesparks.pl/checkout/ux-audit-skill-en` · access 60 days · variant name shown under the product name: "Pakiet Solo (1 użytkownik)"
+Checkout: `https://cart.creativesparks.pl/checkout/ux-audit-skill-en` · access lifetime (no end date in Easytools, checked 2026-11-29) · variant name shown under the product name: "Pakiet Solo (1 użytkownik)"
 
 Description:
 
