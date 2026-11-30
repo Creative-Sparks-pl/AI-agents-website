@@ -5,7 +5,7 @@ import figma from 'figma'
 
 // Breakpoint is the frame width in Figma (Desktop / Phone), not a prop.
 // None of the Figma text properties is a prop:
-// - Heading and Text: the `email-answers` collection's fallback; a script swaps in the answer that matches the link's mail and odp.
+// - Heading and Text: the `email-answers` collection's fallback; a script swaps in the answer that matches the link's source and answer.
 // - Name and Email: the `author` collection (nameFirst nameLast, email).
 // - LinkedIn label: the section's own text; Show LinkedIn: whether the `author` entry has linkedIn.
 // The class is the one the answer pages (/answer/, /en/answer/) pass.

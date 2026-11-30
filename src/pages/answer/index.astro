@@ -5,7 +5,7 @@ import Footer from '../../components/sections/footer/Footer.astro';
 import EmailAnswerSection from '../../components/sections/email-answer/EmailAnswerSection.astro';
 import { requireLocalizedEntry } from '../../lib/i18n';
 
-// The thank-you page for one-click answers in emails (/answer/?mail=…&odp=…). Hidden from search
+// The thank-you page for one-click answers in emails (/answer/?source=…&answer=…). Hidden from search
 // and left out of the sitemap; no Meta here. The texts live in src/content/email-answers/.
 const { title, description } = (await requireLocalizedEntry('email-answers', 'pl')).data;
 

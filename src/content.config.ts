@@ -374,8 +374,10 @@ const footer = defineCollection({
 });
 
 // The thank-you page for one-click answers in emails (/answer/, /en/answer/), one file per language.
-// A link's `mail` (which email asked) and `odp` (the answer) pick an entry; anything else shows the
-// fallback. Both files hold the same mail + odp pairs (tests/unit/email-answers.spec.ts).
+// A link's `source` (which email asked) and `answer` (the answer's English code) pick an entry;
+// anything else shows the fallback. Old links' `mail`, `odp` and Polish codes reach the same
+// entries (src/lib/email-answer-link.ts). Both files hold the same source + answer pairs
+// (tests/unit/email-answers.spec.ts).
 const answerTextSchema = z.object({
   heading: z.string().min(1),
   text: z.string().min(1),
@@ -387,7 +389,7 @@ const emailAnswers = defineCollection({
     title: z.string().min(1),
     description: z.string().min(1),
     fallback: answerTextSchema,
-    answers: z.array(answerTextSchema.extend({ mail: z.string().min(1), odp: z.string().min(1) })),
+    answers: z.array(answerTextSchema.extend({ source: z.string().min(1), answer: z.string().min(1) })),
   }),
 });
 

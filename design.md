@@ -169,7 +169,7 @@ Pages below: **UXDS** = `/ux-design-skill/`, **Audit** = `/free-homepage-ux-audi
 | `demo/DemoSection.astro` | props (`final-cta`) | `DemoStage` | Closing call to action: heading, intro, CTA button and secondary links, or the `cta` slot. It also takes `stages` (`DemoStage` cards), `note` and `videoPopover`. Props `badge`, `heading`, `intro`, `stages`, `note`, `cta`, `secondaryLinks`, `videoPopover`, `icon`. | UXDS, Audit, Planning (last section; the free pages put `FreeSkillForm` in the slot) |
 | `changelog/ChangelogSection.astro` | `changelog` | `ChangelogEntry` | Release notes of one product as accordion entries, newest first. Props `product` (required: `ux-design-skill`, `homepage-ux-audit`, `website-planning`), `label`. | The three changelog pages |
 | `kb/KBHero.astro`, `kb/KBPageTypes.astro`, `kb/KBFrameworks.astro`, `kb/KBPatterns.astro`, `kb/KBSources.astro` | copy in each component | — | The knowledge base page's five sections: hero with stat cards; the 16 page types (a list of buttons that switches the detail panel on desktop, an accordion on phones); the 13 frameworks; section patterns by category; experts and organisations. No props. | Knowledge base page |
-| `email-answer/EmailAnswerSection.astro` | `email-answers` + `author` | — | The thank-you note on the email answer page, its text picked by the link's `mail` and `odp` parameters, then the owner's photo and contact. | `/answer/` |
+| `email-answer/EmailAnswerSection.astro` | `email-answers` + `author` | — | The thank-you note on the email answer page, its text picked by the link's `source` and `answer` parameters (old links' `mail` and `odp` still work), then the owner's photo and contact. | `/answer/` |
 | `footer/Footer.astro` | `footer` | — | Logo + flat link list. Prop `changelogHref` (a free page points the Changelog link at its own). | Every page |
 
 **Folders and parts that are not live.**
@@ -266,7 +266,7 @@ All collections are defined and Zod-validated in `src/content.config.ts`, with t
 | `author` | MDX, `pl`/`en` | Badge, heading, nameFirst, nameLast, role, bio, email, contactNote, optional linkedIn, experienceLabel, experienceValue | AuthorSection, EmailAnswerSection |
 | `final-cta` | YAML, `pl`/`en` and the free-page variants | Heading, intro, CTA, optional note, optional secondary links | The landing pages → DemoSection |
 | `changelog` | MDX per version, one folder per product with one subfolder per locale (`<product>/pl/`, `<product>/en/`) | Version string, date string (range allowed), title, description, changes array | ChangelogSection |
-| `email-answers` | YAML, `pl`/`en` | Page title and description, fallback text, answers (`mail`, `odp`, heading, text) | The answer pages, EmailAnswerSection |
+| `email-answers` | YAML, `pl`/`en` | Page title and description, fallback text, answers (`source`, `answer`, heading, text) | The answer pages, EmailAnswerSection |
 | `nav` | YAML, `pl`/`en` | Links array, CTA link | TopAppBar |
 | `footer` | YAML, `pl`/`en` | Flat links array, optional legal string | Footer |
 | `consent` | YAML, `pl`/`en` | Banner and preferences text, the cookie list (schema in `src/lib/consent-config.ts`) | BaseLayout (the banner), CookieTable — see section 9 |

@@ -4,12 +4,15 @@ import { Image } from 'astro:assets';
 import portrait from '../../../assets/author-portrait.jpg';
 import sectionIcon from '../../../assets/icons/shape-6.svg';
 import { localeFromPathname, requireLocalizedEntry } from '../../../lib/i18n';
+import { OLD_ANSWER_CODES } from '../../../lib/email-answer-link';
 
 // The note on the email answer page (/answer/, /en/answer/), in one column: the thank-you for the
 // answer, then the owner's small round photo with the name and contact beside it. The author
 // section's decorative shape sits on the left, hidden on phones.
-// The link's `mail` and `odp` pick the text (src/content/email-answers/); the HTML carries the
-// general thank-you, which also shows when scripts do not run.
+// The link's `source` and `answer` pick the text (src/content/email-answers/); the HTML carries the
+// general thank-you, which also shows when scripts do not run. Old links (`mail`, `odp`, Polish
+// answer codes) still work: src/lib/email-answer-link.ts reads links the same way and says when
+// the old names can go.
 
 interface Props extends HTMLAttributes<'section'> {
   class?: string;
@@ -21,7 +24,7 @@ const locale = localeFromPathname(Astro.url.pathname);
 const { fallback, answers } = (await requireLocalizedEntry('email-answers', locale)).data;
 const { nameFirst, nameLast, email, linkedIn } = (await requireLocalizedEntry('author', locale)).data;
 const name = `${nameFirst} ${nameLast}`;
-const texts = answers.map(({ mail, odp, heading, text }) => ({ mail, odp, heading, text }));
+const texts = answers.map(({ source, answer, heading, text }) => ({ source, answer, heading, text }));
 ---
 
 <section
@@ -42,12 +45,16 @@ const texts = answers.map(({ mail, odp, heading, text }) => ({ mail, odp, headin
       </h1>
       <!-- pre-line keeps the line breaks in a text, so "you can close this tab" stands on its own line. -->
       <p class="text-lg md:text-xl text-muted leading-relaxed font-body whitespace-pre-line" data-answer-text>{fallback.text}</p>
-      <!-- Runs right after the text, before the page is painted, so the right answer shows with no flicker. -->
-      <script is:inline define:vars={{ texts }}>
+      <!-- Runs right after the text, before the page is painted, so the right answer shows with no flicker.
+           The same steps as readAnswerLink and findAnswer in src/lib/email-answer-link.ts. -->
+      <script is:inline define:vars={{ texts, oldAnswerCodes: OLD_ANSWER_CODES }}>
         var params = new URLSearchParams(window.location.search);
-        var mail = params.get('mail');
-        var odp = params.get('odp');
-        var match = texts.find(function (entry) { return entry.mail === mail && entry.odp === odp; });
+        var source = params.get('source');
+        if (source === null) source = params.get('mail');
+        var answer = params.get('answer');
+        if (answer === null) answer = params.get('odp');
+        if (answer !== null && Object.prototype.hasOwnProperty.call(oldAnswerCodes, answer)) answer = oldAnswerCodes[answer];
+        var match = texts.find(function (entry) { return entry.source === source && entry.answer === answer; });
         if (match) {
           document.getElementById('email-answer-heading').textContent = match.heading;
           document.querySelector('[data-answer-text]').textContent = match.text;

@@ -3,20 +3,22 @@ import { readFileSync } from 'node:fs';
 // js-yaml is the parser Astro itself uses for content files.
 import { load } from 'js-yaml';
 import { blockThirdParty, openPage, shoot, widthOf } from './helpers';
+import { findAnswer } from '../../src/lib/email-answer-link';
 
 // The email answer page (/answer/, /en/answer/): the thank-you page a reader lands on after a
-// one-click answer in an email. The link's `mail` and `odp` pick the text; anything else shows
-// the general thank-you. These tests check behaviour and names, not wording: the expected texts
+// one-click answer in an email. The link's `source` and `answer` pick the text (links sent before
+// the rename carry `mail`, `odp` and Polish answer codes, which reach the same text); anything else
+// shows the general thank-you. These tests check behaviour and names, not wording: the expected texts
 // come from the content files, and each email link must reach its own entry, never the fallback.
 
 type Locale = 'pl' | 'en';
 const LOCALES: Locale[] = ['pl', 'en'];
 const SITE = 'https://agents.creativesparks.pl';
 
-// The answer links exactly as the emails carry them, in Polish and English: the day-12 onboarding
-// email's three answers (n3, the version live before the 2026-11-29 rewrite), and the "already using
-// it" answer of the earlier owners' opt-in (opt-in), its resend (opt-in-2), the rewritten day-12
-// email (n3) and the day-14 end notice (n4). The email drafts live in the marketing repo
+// The answer links exactly as the emails carry them, with the old names, in Polish and English: the
+// day-12 onboarding email's three answers (n3, the version live before the 2026-11-29 rewrite), and
+// the "already using it" answer of the earlier owners' opt-in (opt-in), its resend (opt-in-2), the
+// rewritten day-12 email (n3) and the day-14 end notice (n4). The email drafts live in the marketing repo
 // (MKT-UX-Design-Skill); when a link there changes, change it here too.
 const EMAIL_LINKS: Record<Locale, string[]> = {
   pl: [
@@ -39,6 +41,28 @@ const EMAIL_LINKS: Record<Locale, string[]> = {
   ],
 };
 
+// The same answers with the names every new email uses (`source`, `answer`, English codes).
+const RENAMED_LINKS: Record<Locale, string[]> = {
+  pl: [
+    'https://agents.creativesparks.pl/answer/?source=n3&answer=will-try',
+    'https://agents.creativesparks.pl/answer/?source=n3&answer=later',
+    'https://agents.creativesparks.pl/answer/?source=n3&answer=not-for-me',
+    'https://agents.creativesparks.pl/answer/?source=opt-in&answer=already-using',
+    'https://agents.creativesparks.pl/answer/?source=opt-in-2&answer=already-using',
+    'https://agents.creativesparks.pl/answer/?source=n3&answer=already-using',
+    'https://agents.creativesparks.pl/answer/?source=n4&answer=already-using',
+  ],
+  en: [
+    'https://agents.creativesparks.pl/en/answer/?source=n3&answer=will-try',
+    'https://agents.creativesparks.pl/en/answer/?source=n3&answer=later',
+    'https://agents.creativesparks.pl/en/answer/?source=n3&answer=not-for-me',
+    'https://agents.creativesparks.pl/en/answer/?source=opt-in&answer=already-using',
+    'https://agents.creativesparks.pl/en/answer/?source=opt-in-2&answer=already-using',
+    'https://agents.creativesparks.pl/en/answer/?source=n3&answer=already-using',
+    'https://agents.creativesparks.pl/en/answer/?source=n4&answer=already-using',
+  ],
+};
+
 interface Text {
   heading: string;
   text: string;
@@ -46,7 +70,7 @@ interface Text {
 interface AnswersFile {
   title: string;
   fallback: Text;
-  answers: (Text & { mail: string; odp: string })[];
+  answers: (Text & { source: string; answer: string })[];
 }
 interface Author {
   nameFirst: string;
@@ -92,11 +116,10 @@ test.describe('email answer page', () => {
   for (const locale of LOCALES) {
     const file = answersFile(locale);
 
-    for (const link of EMAIL_LINKS[locale]) {
+    for (const link of [...EMAIL_LINKS[locale], ...RENAMED_LINKS[locale]]) {
       const { pathname, search } = new URL(link);
-      const params = new URLSearchParams(search);
       test(`${locale} email link ${search}: shows its own answer`, async ({ page }) => {
-        const entry = file.answers.find((a) => a.mail === params.get('mail') && a.odp === params.get('odp'));
+        const entry = findAnswer(file.answers, search);
         expect(entry, `content file has ${search}`).toBeTruthy();
         await open(page, pathname + search);
         await expect(heading(page)).toHaveText(entry!.heading);
@@ -105,8 +128,8 @@ test.describe('email answer page', () => {
       });
     }
 
-    // No values, one value alone, an unknown pair, and a pair in the wrong letter case.
-    for (const search of ['', '?mail=n3', '?mail=x&odp=y', '?mail=N3&odp=pozniej']) {
+    // No values, one value alone, an unknown pair, and a pair in the wrong letter case, with the new names and the old.
+    for (const search of ['', '?source=n3', '?source=x&answer=y', '?source=N3&answer=later', '?mail=N3&odp=pozniej']) {
       test(`${locale} ${search || 'no parameters'}: shows the general thank-you`, async ({ page }) => {
         await open(page, pagePath(locale) + search);
         await expect(heading(page)).toHaveText(file.fallback.heading);
@@ -118,7 +141,7 @@ test.describe('email answer page', () => {
       test.use({ javaScriptEnabled: false });
       test(`${locale} without scripts: a known answer shows the general thank-you`, async ({ page }) => {
         await blockThirdParty(page);
-        const response = await page.goto(`${pagePath(locale)}?mail=n3&odp=pozniej`, { waitUntil: 'load' });
+        const response = await page.goto(`${pagePath(locale)}?source=n3&answer=later`, { waitUntil: 'load' });
         expect(response?.status()).toBe(200);
         await expect(heading(page)).toHaveText(file.fallback.heading);
         await expect(message(page)).toHaveText(file.fallback.text);
@@ -126,7 +149,7 @@ test.describe('email answer page', () => {
     });
 
     test(`${locale}: plain page — logo-only header, the owner's note, footer, head tags`, async ({ page }, testInfo) => {
-      await open(page, `${pagePath(locale)}?mail=n3&odp=pozniej`);
+      await open(page, `${pagePath(locale)}?source=n3&answer=later`);
       await expect(page).toHaveTitle(file.title);
 
       // Header: the logo plus two quiet links, reviews and the free skills; no price link, no button.
@@ -173,7 +196,7 @@ test.describe('email answer page', () => {
 
     test(`${locale}: on a tall screen the footer sits at the bottom edge`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width: widthOf(testInfo), height: 1600 });
-      await open(page, `${pagePath(locale)}?mail=n3&odp=pozniej`);
+      await open(page, `${pagePath(locale)}?source=n3&answer=later`);
       const footer = (await page.locator('footer').boundingBox())!;
       expect(Math.round(footer.y + footer.height)).toBe(1600);
     });

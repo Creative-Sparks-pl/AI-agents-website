@@ -141,8 +141,8 @@ declare global {
 // "Accept all" sends nothing to Meta. The tests above on /ux-design-skill/ show that Meta still
 // works where it should, so an empty result here means the switch, not a broken Meta setup.
 for (const { path, acceptAll } of [
-  { path: '/answer/?mail=n3&odp=pozniej', acceptAll: 'Akceptuj wszystkie' },
-  { path: '/en/answer/?mail=n3&odp=pozniej', acceptAll: 'Accept all' },
+  { path: '/answer/?source=n3&answer=later', acceptAll: 'Akceptuj wszystkie' },
+  { path: '/en/answer/?source=n3&answer=later', acceptAll: 'Accept all' },
 ]) {
   test(`meta consent: ${path} sends nothing to Meta, even after "Accept all"`, async ({ page }) => {
     const metaRequests: string[] = [];
